@@ -1,0 +1,10 @@
+{
+  "name": "clout",
+  "description": "A Discord card for your AI coding: tokens, API value, streaks, commits, followers and styles. Adds /clout and a setup skill.",
+  "version": "1.0.0",
+  "author": { "name": "Ruben Dunning" },
+  "homepage": "https://github.com/Rchudding/clout",
+  "repository": "https://github.com/Rchudding/clout",
+  "license": "MIT",
+  "keywords": ["discord", "rich-presence", "status", "tokens"]
+}

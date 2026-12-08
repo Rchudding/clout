@@ -1,0 +1,11 @@
+{
+  "name": "clout",
+  "owner": { "name": "Ruben Dunning" },
+  "plugins": [
+    {
+      "name": "clout",
+      "source": "./",
+      "description": "A Discord card for your AI coding: tokens, API value, streaks, commits, followers and styles."
+    }
+  ]
+}

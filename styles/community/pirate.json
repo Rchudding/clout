@@ -1,0 +1,17 @@
+{
+  "name": "Pirate",
+  "author": "clout",
+  "vibe": "Plundering the seven repos",
+  "lines": [
+    "Plundering Stack Overflow",
+    "Hoisting the main branch",
+    "Burying treasure in a private repo",
+    "Sailing past the linter",
+    "Keelhauling a flaky test",
+    "Charting a course through legacy code",
+    "Swabbing the node_modules",
+    "Mutiny in the merge queue",
+    "Arr, it compiles",
+    "Walking the plank on prod"
+  ]
+}

@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e0f12;
+        --panel: #16171b;
+        --line: #23252c;
+        --line2: #2a2d35;
+        --text: #e8e9ed;
+        --dim: #8b8f9a;
+        --soft: #cfd2da;
+        --accent: #f5b84a;
+        --ink: #14110a;
+        --good: #7ee0a1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 Inter,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1,
+      h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        letter-spacing: -0.2px;
+        margin: 0;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      .dim {
+        color: var(--dim);
+      }
+      .small {
+        font-size: 12px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 32px;
+        border-bottom: 1px solid #1f2127;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .pill.ok {
+        background: #15281d;
+        color: var(--good);
+      }
+      .pill.bad {
+        background: #2d1616;
+        color: #ff9d9d;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .btn {
+        border: 1px solid var(--line2);
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 500;
+        transition:
+          transform 0.12s ease,
+          background 0.15s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: 400px minmax(0, 1fr);
+        gap: 32px;
+        padding: 32px;
+        align-items: start;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .left {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: sticky;
+        top: 24px;
+      }
+      .right {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dim);
+        letter-spacing: 0.3px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .profile {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: #18191d;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #3a3d47;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--soft);
+      }
+      .card {
+        padding: 14px;
+        border-radius: 12px;
+        background: #111215;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card .row {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .art {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        flex: none;
+      }
+      .big {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        background: #d97757;
+        display: grid;
+        place-items: center;
+      }
+      .badge {
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #111215;
+        display: grid;
+        place-items: center;
+      }
+      .badge span {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .lines {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+      .lines div {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .fade {
+        animation: fade 0.35s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0.2;
+          transform: translateY(2px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .warn {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #2a1d0b;
+        border: 1px solid #5a3d12;
+        color: #f5cf8a;
+        font-size: 13px;
+      }
+      .info {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #13161f;
+        border: 1px solid #252b3b;
+        color: #b9c3dc;
+        font-size: 13px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 5px;
+        background: #15161a;
+        border-radius: 12px;
+        align-self: flex-start;
+      }
+      .tab {
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        background: transparent;
+        color: #b5b9c4;
+      }
+      .tab[aria-pressed='true'] {
+        background: var(--accent);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .style {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px;
+        border-radius: 14px;
+        min-height: 118px;
+        background: var(--panel);
+        border: 2px solid var(--line);
+        transition:
+          border-color 0.15s,
+          transform 0.12s;
+      }
+      .style:hover {
+        border-color: #3a3d47;
+      }
+      .style:active {
+        transform: scale(0.98);
+      }
+      .style[aria-pressed='true'] {
+        border-color: var(--accent);
+      }
+      .style b {
+        font-size: 15px;
+        color: #f2f3f5;
+      }
+      .style q {
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 13px 16px;
+      }
+      .seg {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--bg);
+        border-radius: 10px;
+      }
+      .seg button {
+        border: 0;
+        border-radius: 7px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 500;
+        background: transparent;
+        color: var(--dim);
+      }
+      .seg button[aria-pressed='true'] {
+        background: #2c2f37;
+        color: #f2f3f5;
+        font-weight: 600;
+      }
+      .switch {
+        flex: none;
+        width: 46px;
+        height: 28px;
+        border-radius: 999px;
+        border: 0;
+        padding: 3px;
+        display: flex;
+        background: #2c2f37;
+        transition: background 0.2s;
+      }
+      .switch span {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--dim);
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .switch[aria-pressed='true'] {
+        background: var(--accent);
+      }
+      .switch[aria-pressed='true'] span {
+        transform: translateX(18px);
+        background: var(--ink);
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: #b5b9c4;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line2);
+        background: var(--bg);
+        color: #f2f3f5;
+      }
+      .field textarea {
+        min-height: 140px;
+        resize: vertical;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .rowg {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        background: #24262d;
+        border: 1px solid var(--line2);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      .wizard {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 40px 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 40px;
+        align-items: start;
+      }
+      .wizard .main {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .steps {
+        display: flex;
+        gap: 6px;
+      }
+      .steps i {
+        width: 28px;
+        height: 4px;
+        border-radius: 2px;
+        background: #2c2f37;
+      }
+      .steps i.on {
+        background: var(--accent);
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 14px 16px;
+      }
+      .btnrow {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .dbtn {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #2b2d33;
+        color: #e8e9ed;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .dots {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #2c2f37;
+      }
+      .dots i.on {
+        background: var(--accent);
+      }
+      .group {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dim);
+        letter-spacing: 0.3px;
+        margin-top: 6px;
+      }
+      .prompt {
+        white-space: pre-wrap;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+        color: #b9c3dc;
+        background: var(--bg);
+        border: 1px solid var(--line2);
+        border-radius: 10px;
+        padding: 12px;
+        max-height: 180px;
+        overflow: auto;
+      }
+      .check .tick {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      @media (max-width: 900px) {
+        .wrap,
+        .wizard {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .left {
+          position: static;
+        }
+        .wizard .left {
+          order: -1;
+        }
+      }
+      @media (max-width: 600px) {
+        header,
+        .wrap,
+        .wizard {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      'use strict';
+      const TOKEN = '__PRESENCE_TOKEN__';
+      const STAT_GROUPS = [
+        [
+          'USAGE',
+          {
+            today: 'Tokens today',
+            week: 'Tokens this week',
+            cost: 'API value today',
+            record: 'Best day ever',
+          },
+        ],
+        ['FLEX', { score: 'Clout Score', streak: 'Streak' }],
+        ['RIGHT NOW', { sessions: 'Sessions open', agents: 'Agents live', hours: 'Time in' }],
+        [
+          'SHIPPING',
+          { edits: 'Edits today', commits: 'Commits today', lines: 'Lines changed today' },
+        ],
+        [
+          'FOLLOWERS',
+          {
+            github: 'GitHub followers',
+            youtube: 'YouTube subscribers',
+            twitch: 'Twitch followers',
+          },
+        ],
+      ];
+      const EMPTY_NOTE = {
+        cost: 'Shows once you use a priced model today',
+        record: 'Builds from your history',
+        streak: 'Starts with your first day',
+        commits: 'Shows after your first commit today',
+        lines: 'Shows after your first commit today',
+        github: 'Connect GitHub in the Connect tab',
+        youtube: 'Connect YouTube in the Connect tab',
+        twitch: 'Connect Twitch in the Connect tab',
+      };
+      const SLIDE_SECONDS = [20, 30, 45, 60, 120];
+      const ui = {
+        state: null,
+        tab: 'style',
+        step: 0,
+        draft: { name: '', lines: ['', '', ''] },
+        lineShift: 0,
+        error: '',
+      };
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: { 'Content-Type': 'application/json', 'X-Presence-Token': TOKEN },
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'Something went wrong');
+        return body;
+      }
+      async function load() {
+        try {
+          ui.state = await api('/api/state');
+          ui.error = '';
+        } catch (e) {
+          ui.error = 'Can’t reach Clout. Is it running? Try: clout start -d';
+        }
+        render();
+      }
+      async function patch(p, msg) {
+        try {
+          ui.state = await api('/api/settings', { method: 'POST', body: JSON.stringify(p) });
+          if (msg) toast(msg);
+        } catch (e) {
+          toast(e.message);
+        }
+        render();
+      }
+      let toastTimer;
+      function toast(t) {
+        const el = document.getElementById('toast');
+        el.textContent = t;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      /* Tiny element builder. Text always goes in as textContent, never HTML. */
+      function h(tag, attrs, ...kids) {
+        const el = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs || {})) {
+          if (v === false || v == null) continue;
+          if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (k === 'class') el.className = v;
+          else if (k === 'html')
+            el.innerHTML = v; /* only ever used with constant SVG strings below */
+          else el.setAttribute(k, v === true ? '' : v);
+        }
+        for (const kid of kids.flat())
+          if (kid != null && kid !== false)
+            el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+        return el;
+      }
+      const ICON_LOGO =
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14110a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>';
+      const ICON_BIG =
+        '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>';
+      const ICON_SMALL =
+        '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14110a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>';
+      function sw(on, label, onClick) {
+        return h(
+          'button',
+          {
+            class: 'switch',
+            type: 'button',
+            'aria-pressed': String(!!on),
+            'aria-label': label,
+            onClick,
+          },
+          h('span'),
+        );
+      }
+
+      function currentStyle() {
+        const s = ui.state;
+        return s.styles.find((x) => x.id === s.settings.style) || s.styles[0];
+      }
+
+      /* What the card says right now. Top line can be cycled locally to preview other lines. */
+      function cardText(overrideTop) {
+        const s = ui.state,
+          p = s.preview;
+        let top = p.top;
+        if (overrideTop) top = overrideTop;
+        else if (ui.lineShift) {
+          const pool = s.settings.larp ? s.larpLines : currentStyle().lines;
+          top = pool[(pool.indexOf(p.top) + ui.lineShift + pool.length) % pool.length] || p.top;
+        }
+        return {
+          top,
+          bottom: p.bottom,
+          hover: p.hover,
+          hidden: p.hidden,
+          slides: p.slides,
+          slideIndex: p.slideIndex,
+        };
+      }
+
+      function Preview(overrideTop) {
+        const s = ui.state,
+          c = cardText(overrideTop);
+        const hiddenText = {
+          paused: 'Card hidden while paused',
+          'quiet-hours': 'Card hidden during quiet hours',
+        }[c.hidden];
+        const card = hiddenText
+          ? h('div', { class: 'card dim', style: 'text-align:center;padding:18px' }, hiddenText)
+          : h(
+              'div',
+              { class: 'card' + (c.top + c.bottom !== ui.lastCard ? ' fade' : '') },
+              h('div', { class: 'label', style: 'font-size:11px;color:#b5b9c4' }, 'USING AN APP'),
+              h(
+                'div',
+                { class: 'row', title: c.hover },
+                h(
+                  'div',
+                  { class: 'art' },
+                  h('div', { class: 'big', html: ICON_BIG }),
+                  h('div', { class: 'badge' }, h('span', { html: ICON_SMALL })),
+                ),
+                h(
+                  'div',
+                  { class: 'lines' },
+                  h('div', { style: 'font-weight:700;color:#f2f3f5' }, s.preview.title),
+                  h('div', { style: 'font-size:13px;color:#dadce2' }, c.top),
+                  h('div', { style: 'font-size:13px;color:#dadce2' }, c.bottom),
+                  h(
+                    'div',
+                    { class: 'small dim' },
+                    s.sessions ? 'elapsed' : 'Shows when a Claude Code session is open',
+                  ),
+                ),
+              ),
+              s.settings.buttons.length
+                ? h(
+                    'div',
+                    { class: 'btnrow' },
+                    s.settings.buttons.map((b) => h('div', { class: 'dbtn' }, b.label)),
+                  )
+                : null,
+            );
+        ui.lastCard = c.top + c.bottom;
+        return h(
+          'div',
+          { class: 'stack' },
+          h('div', { class: 'label' }, 'LIVE PREVIEW · HOW FRIENDS SEE YOU'),
+          h(
+            'div',
+            { class: 'profile' },
+            h(
+              'div',
+              { class: 'rowg' },
+              h('div', { class: 'avatar' }, 'Y'),
+              h(
+                'div',
+                null,
+                h('div', { style: 'font-weight:600' }, 'you'),
+                h('div', { class: 'small dim' }, 'Online'),
+              ),
+            ),
+            card,
+          ),
+          c.slides && c.slides.length > 1 && !c.hidden
+            ? h(
+                'div',
+                { class: 'rowg small dim' },
+                h(
+                  'div',
+                  { class: 'dots', 'aria-hidden': 'true' },
+                  c.slides.map((_, i) => h('i', { class: i === c.slideIndex ? 'on' : '' })),
+                ),
+                'Bottom line slide ' +
+                  (c.slideIndex + 1) +
+                  ' of ' +
+                  c.slides.length +
+                  ', changes every ' +
+                  s.settings.slides.seconds +
+                  's',
+              )
+            : null,
+          h(
+            'div',
+            { class: 'rowg' },
+            h(
+              'button',
+              {
+                class: 'btn',
+                type: 'button',
+                onClick: () => {
+                  ui.lineShift++;
+                  render();
+                },
+              },
+              'Show next line',
+            ),
+            h(
+              'span',
+              { class: 'small dim' },
+              'Hover: ',
+              h('span', { style: 'color:var(--soft)' }, c.hover),
+            ),
+          ),
+          s.settings.larp
+            ? h(
+                'div',
+                { class: 'warn' },
+                'Larp mode is on. Every number ends in 7: that’s the tell. Turn your activity off in servers where it matters.',
+              )
+            : null,
+        );
+      }
+
+      function Header() {
+        const s = ui.state,
+          paused = s.settings.pausedUntil > Date.now();
+        return h(
+          'header',
+          null,
+          h(
+            'div',
+            { class: 'brand' },
+            h('div', { class: 'logo', html: ICON_LOGO }),
+            'Clout',
+            h(
+              'span',
+              { class: 'small dim', style: 'font-family:Inter,sans-serif;font-weight:500' },
+              'Score ' + s.score.toLocaleString('en-GB'),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'rowg' },
+            h(
+              'span',
+              { class: 'pill ' + (s.connected ? 'ok' : 'bad') },
+              h('span', { class: 'dot' }),
+              s.connected ? 'Discord connected' : 'Discord not found',
+            ),
+            h(
+              'button',
+              {
+                class: 'btn' + (paused ? ' primary' : ''),
+                type: 'button',
+                onClick: () =>
+                  patch(
+                    { pausedUntil: paused ? 0 : Date.now() + 3600000 },
+                    paused ? 'Card back on' : 'Hidden for an hour',
+                  ),
+              },
+              paused ? 'Resume card' : 'Pause for 1 hour',
+            ),
+          ),
+        );
+      }
+
+      function StyleTab() {
+        const s = ui.state;
+        return h(
+          'div',
+          { class: 'stack' },
+          h(
+            'div',
+            { class: 'panel item' },
+            h(
+              'div',
+              null,
+              h('div', { style: 'font-weight:600' }, 'Larp mode'),
+              h(
+                'div',
+                { class: 'small dim' },
+                'Big-company status and fake numbers. Insiders spot it by the 7s.',
+              ),
+            ),
+            sw(s.settings.larp, 'Larp mode', () =>
+              patch(
+                { larp: !s.settings.larp },
+                s.settings.larp ? 'Back to reality' : 'Larp mode on',
+              ),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'grid' },
+            s.styles.map((st) =>
+              h(
+                'button',
+                {
+                  class: 'style',
+                  type: 'button',
+                  'aria-pressed': String(st.id === s.settings.style),
+                  onClick: () => {
+                    ui.lineShift = 0;
+                    patch({ style: st.id }, st.name + ' selected');
+                  },
+                },
+                h('b', null, st.name),
+                h(
+                  'span',
+                  { class: 'small dim' },
+                  st.custom ? 'Yours' + (st.author ? ' · ' + st.author : '') : st.vibe,
+                ),
+                h('q', null, st.lines[0]),
+              ),
+            ),
+          ),
+        );
+      }
+
+      function LinesTab() {
+        const s = ui.state,
+          sl = s.settings.slides;
+        const row = (id, label) => {
+          const val = s.stats.real[id];
+          return h(
+            'div',
+            { class: 'panel item' },
+            h(
+              'div',
+              null,
+              h('div', { style: 'font-weight:600' }, label),
+              h('div', { class: 'small dim' }, val || EMPTY_NOTE[id] || 'Nothing yet'),
+            ),
+            h(
+              'div',
+              { class: 'seg', role: 'group', 'aria-label': label + ' position' },
+              [
+                ['bottom', 'Bottom line'],
+                ['hover', 'Hover'],
+                ['off', 'Off'],
+              ].map(([v, l]) =>
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    'aria-pressed': String(s.settings.stats[id] === v),
+                    onClick: () => patch({ stats: { [id]: v } }),
+                  },
+                  l,
+                ),
+              ),
+            ),
+          );
+        };
+        return h(
+          'div',
+          { class: 'stack' },
+          h(
+            'div',
+            { class: 'panel item' },
+            h(
+              'div',
+              null,
+              h('div', { style: 'font-weight:600' }, 'Slides'),
+              h(
+                'div',
+                { class: 'small dim rowg', style: 'margin-top:6px' },
+                'Show one bottom-line stat at a time, changing every',
+                h(
+                  'span',
+                  { class: 'field' },
+                  h(
+                    'select',
+                    {
+                      'aria-label': 'Seconds per slide',
+                      onChange: (e) => patch({ slides: { seconds: Number(e.target.value) } }),
+                    },
+                    SLIDE_SECONDS.map((x) =>
+                      h('option', { value: String(x), selected: x === sl.seconds }, x + 's'),
+                    ),
+                  ),
+                ),
+                'Discord won’t take changes faster than this.',
+              ),
+            ),
+            sw(sl.enabled, 'Slides', () =>
+              patch(
+                { slides: { enabled: !sl.enabled } },
+                sl.enabled ? 'All stats on one line' : 'Slides on',
+              ),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'dim' },
+            'The top line is always your style’s message. Choose where each stat goes.',
+          ),
+          STAT_GROUPS.map(([group, stats]) => [
+            h('div', { class: 'group' }, group),
+            Object.entries(stats).map(([id, label]) => row(id, label)),
+          ]),
+          h(
+            'div',
+            { class: 'small dim' },
+            'Tokens add up Claude Code, Codex and Gemini CLI on this computer, cache re-reads included (the figure the APIs bill on). API value is what those tokens would cost at list prices; on a subscription you pay a flat fee, so it’s a value, not a bill. Clout Score goes up with tokens this week, your streak, commits and edits.',
+          ),
+        );
+      }
+
+      function CreateTab() {
+        const d = ui.draft;
+        const setLine = (i) => (e) => {
+          d.lines[i] = e.target.value;
+          renderPreviewOnly(d.lines.find((x) => x.trim()));
+        };
+        const save = async () => {
+          const lines = d.lines.map((x) => x.trim()).filter((x) => x.length >= 2);
+          if (!d.name.trim()) return toast('Give it a name');
+          if (!lines.length) return toast('Add at least one line');
+          try {
+            const r = await api('/api/styles', {
+              method: 'POST',
+              body: JSON.stringify({ name: d.name.trim(), lines }),
+            });
+            ui.state = r.state;
+            ui.draft = { name: '', lines: ['', '', ''] };
+            ui.tab = 'style';
+            await patch({ style: r.id }, 'Saved and switched on');
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+        return h(
+          'div',
+          { class: 'stack panel', style: 'padding:20px' },
+          h('h2', null, 'Write your own style'),
+          h(
+            'label',
+            { class: 'field' },
+            'Style name',
+            h('input', {
+              value: d.name,
+              maxlength: '40',
+              onInput: (e) => {
+                d.name = e.target.value;
+              },
+            }),
+          ),
+          d.lines.map((v, i) =>
+            h(
+              'label',
+              { class: 'field' },
+              'Line ' + (i + 1),
+              h('input', {
+                value: v,
+                maxlength: '128',
+                placeholder: i === 0 ? 'e.g. Locked in' : '',
+                onInput: setLine(i),
+              }),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'rowg' },
+            h(
+              'button',
+              {
+                class: 'btn ghost',
+                type: 'button',
+                onClick: () => {
+                  if (d.lines.length < 30) {
+                    d.lines.push('');
+                    render();
+                  }
+                },
+              },
+              '+ Add a line',
+            ),
+            h('button', { class: 'btn primary', type: 'button', onClick: save }, 'Save and use it'),
+          ),
+          h(
+            'div',
+            { class: 'small dim' },
+            'Or type /clout in Claude and ask it to write a style for you.',
+          ),
+        );
+      }
+
+      function ShareTab() {
+        const s = ui.state,
+          mine = s.styles.filter((x) => x.custom);
+        let pasted = '';
+        const importIt = async () => {
+          let obj;
+          try {
+            obj = JSON.parse(pasted);
+          } catch {
+            return toast('That isn’t valid style JSON');
+          }
+          try {
+            const r = await api('/api/styles', { method: 'POST', body: JSON.stringify(obj) });
+            ui.state = r.state;
+            toast('Style added');
+            render();
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+        const copy = async (st) => {
+          await navigator.clipboard.writeText(
+            JSON.stringify(
+              { name: st.name, author: st.author || undefined, lines: st.lines },
+              null,
+              2,
+            ),
+          );
+          toast('Copied. Paste it into a pull request');
+        };
+        const del = async (st) => {
+          try {
+            ui.state = await api('/api/styles/' + st.id, { method: 'DELETE' });
+            toast('Deleted');
+            render();
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+        return h(
+          'div',
+          { class: 'stack' },
+          h(
+            'div',
+            { class: 'info' },
+            'Community styles live in the GitHub repo under styles/community. Copy one there, paste it below, and it’s yours.',
+          ),
+          h(
+            'label',
+            { class: 'field' },
+            'Paste a style',
+            h('textarea', {
+              placeholder: '{ "name": "Pirate", "lines": ["Plundering Stack Overflow"] }',
+              onInput: (e) => {
+                pasted = e.target.value;
+              },
+            }),
+          ),
+          h(
+            'div',
+            null,
+            h('button', { class: 'btn primary', type: 'button', onClick: importIt }, 'Add style'),
+          ),
+          mine.length ? h('div', { class: 'label', style: 'margin-top:8px' }, 'YOUR STYLES') : null,
+          mine.map((st) =>
+            h(
+              'div',
+              { class: 'panel item' },
+              h(
+                'div',
+                null,
+                h('div', { style: 'font-weight:600' }, st.name),
+                h('div', { class: 'small dim' }, st.lines.length + ' lines'),
+              ),
+              h(
+                'div',
+                { class: 'rowg' },
+                h(
+                  'button',
+                  { class: 'btn', type: 'button', onClick: () => copy(st) },
+                  'Copy to share',
+                ),
+                h(
+                  'button',
+                  { class: 'btn ghost', type: 'button', onClick: () => del(st) },
+                  'Delete',
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      function PrivacyTab() {
+        const p = ui.state.settings.privacy;
+        const hours = Array.from({ length: 24 }, (_, i) => i);
+        const sel = (key, val) =>
+          h(
+            'select',
+            {
+              'aria-label': key === 'quietStart' ? 'Quiet from' : 'Quiet until',
+              onChange: (e) => patch({ privacy: { [key]: Number(e.target.value) } }),
+            },
+            hours.map((x) =>
+              h(
+                'option',
+                { value: String(x), selected: x === val },
+                String(x).padStart(2, '0') + ':00',
+              ),
+            ),
+          );
+        const row = (label, note, on, key) =>
+          h(
+            'div',
+            { class: 'panel item' },
+            h(
+              'div',
+              null,
+              h('div', { style: 'font-weight:600' }, label),
+              h('div', { class: 'small dim' }, note),
+            ),
+            sw(on, label, () => patch({ privacy: { [key]: !on } })),
+          );
+        return h(
+          'div',
+          { class: 'stack' },
+          row(
+            'Show project name',
+            'Off by default. Adds the folder name to the hover text.',
+            p.showProject,
+            'showProject',
+          ),
+          row(
+            'Show token totals',
+            'Turn off to keep the card to activity only.',
+            p.showTokens,
+            'showTokens',
+          ),
+          h(
+            'div',
+            { class: 'panel item' },
+            h(
+              'div',
+              null,
+              h('div', { style: 'font-weight:600' }, 'Quiet hours'),
+              h(
+                'div',
+                { class: 'small dim rowg', style: 'margin-top:6px' },
+                'Hide the card from',
+                h('span', { class: 'field' }, sel('quietStart', p.quietStart)),
+                'to',
+                h('span', { class: 'field' }, sel('quietEnd', p.quietEnd)),
+              ),
+            ),
+            sw(p.quietHours, 'Quiet hours', () =>
+              patch({ privacy: { quietHours: !p.quietHours } }),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'info' },
+            'Hide the card from one server: right-click the server in Discord, Privacy Settings, turn off Activity Status.',
+          ),
+          h(
+            'div',
+            { class: 'small dim' },
+            'Clout reads your Claude Code, Codex and Gemini CLI logs and your local git history on this computer. It never sends them anywhere. The only things that leave your machine are the card text (to Discord) and, if you connect them, follower lookups to GitHub, YouTube and Twitch.',
+          ),
+        );
+      }
+
+      /* ---------- Connect: followers, buttons, own Discord app ---------- */
+      const PROMPTS = {
+        discord: `Help me create my own Discord application for Clout, a Discord status tool running on my computer, so my card shows my own app name instead of "Claude Code".
+
+Walk me through it in my browser, one step at a time:
+1. Open https://discord.com/developers/applications and click New Application. Name it what I want my card to say (for example "Clout"). I'll sign in myself; never type my password.
+2. Copy the Application ID from General Information.
+3. Under Rich Presence > Art Assets, upload images with exactly these names: claude-code (the big picture), starting, thinking, coding, terminal, reading, searching, idle, multi-session. Square PNGs of at least 512px. Make simple icons if I don't have any.
+4. Run this in my terminal with the ID from step 2: clout app <APPLICATION_ID>
+5. Tell me to restart Discord if the card doesn't change within a minute.`,
+        github: `Set up the GitHub follower count in Clout, a Discord status tool on my computer.
+1. Ask me for my GitHub username if you don't know it.
+2. Run: clout connect github <USERNAME>
+3. Run: clout status, and tell me the follower count it shows.
+No token or login is needed; Clout reads the public count.`,
+        youtube: `Help me connect my YouTube subscriber count to Clout, a Discord status tool on my computer. It needs a YouTube Data API key and my channel ID.
+
+Walk me through it in my browser, one step at a time. I'll sign in myself; never type my password or any payment details.
+1. Open https://console.cloud.google.com/ and create a project called "Clout".
+2. In APIs & Services > Library, enable "YouTube Data API v3".
+3. In APIs & Services > Credentials, create an API key. Restrict it to "YouTube Data API v3".
+4. Open https://www.youtube.com/account_advanced and copy my channel ID (it starts with UC).
+5. Run in my terminal: clout connect youtube <CHANNEL_ID> <API_KEY>
+6. Run: clout status, and check the subscriber count shows.
+The key stays on my computer in ~/.clout/settings.json. Don't paste it anywhere else.`,
+        twitch: `Help me connect my Twitch follower count to Clout, a Discord status tool on my computer. It needs a Twitch app's client ID and client secret.
+
+Walk me through it in my browser, one step at a time. I'll sign in myself; never type my password.
+1. Open https://dev.twitch.tv/console/apps and click Register Your Application.
+2. Name: "Clout <my username>". OAuth Redirect URL: http://localhost. Category: Application Integration. Client type: Confidential.
+3. Open the app, copy the Client ID, then click New Secret and copy the Client Secret.
+4. Run in my terminal: clout connect twitch <MY_TWITCH_USERNAME> <CLIENT_ID> <CLIENT_SECRET>
+5. Run: clout status, and check the follower count shows.
+The secret stays on my computer in ~/.clout/settings.json. Don't paste it anywhere else.`,
+      };
+
+      function PromptBox(key) {
+        const open = ui.openPrompt === key;
+        return h(
+          'div',
+          { class: 'stack', style: 'gap:8px' },
+          h(
+            'div',
+            { class: 'rowg' },
+            h(
+              'button',
+              {
+                class: 'btn',
+                type: 'button',
+                onClick: async () => {
+                  await navigator.clipboard.writeText(PROMPTS[key]);
+                  toast('Copied. Paste it into your AI agent');
+                },
+              },
+              'Copy prompt for my AI agent',
+            ),
+            h(
+              'button',
+              {
+                class: 'btn ghost small',
+                type: 'button',
+                onClick: () => {
+                  ui.openPrompt = open ? '' : key;
+                  render();
+                },
+              },
+              open ? 'Hide steps' : 'Show steps',
+            ),
+          ),
+          open ? h('div', { class: 'prompt' }, PROMPTS[key]) : null,
+        );
+      }
+
+      function ConnectTab() {
+        const s = ui.state,
+          c = s.settings.connect,
+          soc = s.social || { counts: {}, errors: {} };
+        const status = (key) =>
+          soc.errors[key]
+            ? h('span', { class: 'small', style: 'color:#ff9d9d' }, soc.errors[key])
+            : soc.counts[key] != null
+              ? h(
+                  'span',
+                  { class: 'small', style: 'color:var(--good)' },
+                  soc.counts[key].toLocaleString('en-GB') + ' right now',
+                )
+              : null;
+        const input = (label, value, onSave, opts = {}) =>
+          h(
+            'label',
+            { class: 'field' },
+            label,
+            h('input', {
+              value,
+              maxlength: String(opts.max || 128),
+              placeholder: opts.placeholder || '',
+              type: opts.secret ? 'password' : 'text',
+              autocomplete: 'off',
+              spellcheck: 'false',
+              onChange: (e) => {
+                if (opts.secret && !e.target.value) return;
+                onSave(e.target.value.trim());
+              },
+            }),
+          );
+        const service = (key, title, note, fields) =>
+          h(
+            'div',
+            { class: 'panel stack', style: 'padding:18px' },
+            h(
+              'div',
+              { class: 'rowg', style: 'justify-content:space-between' },
+              h('div', { style: 'font-weight:600' }, title),
+              status(key),
+            ),
+            h('div', { class: 'small dim' }, note),
+            ...fields,
+            PromptBox(key),
+          );
+        const btns = s.settings.buttons;
+        const setButton = (i, field, value) => {
+          const next = [0, 1].map((j) => ({
+            label: (btns[j] && btns[j].label) || '',
+            url: (btns[j] && btns[j].url) || '',
+          }));
+          next[i][field] = value;
+          patch({ buttons: next.filter((b) => b.label && b.url) }, 'Buttons saved');
+        };
+        return h(
+          'div',
+          { class: 'stack' },
+          h(
+            'div',
+            { class: 'info' },
+            'Everything here is optional. Clout doesn’t set these up for you: copy the prompt into your AI agent (Claude, Codex, Gemini) and it walks you through, or follow the steps yourself. Then pick where the numbers go in the Lines tab.',
+          ),
+          service('github', 'GitHub followers', 'Public count, no key needed.', [
+            input(
+              'GitHub username',
+              c.github.username,
+              (v) =>
+                patch(
+                  { connect: { github: { username: v } } },
+                  v ? 'GitHub connected' : 'GitHub removed',
+                ),
+              { max: 39, placeholder: 'octocat' },
+            ),
+          ]),
+          service(
+            'youtube',
+            'YouTube subscribers',
+            'Needs a free YouTube Data API key and your channel ID.',
+            [
+              input(
+                'Channel ID',
+                c.youtube.channelId,
+                (v) => patch({ connect: { youtube: { channelId: v } } }, 'Saved'),
+                { max: 64, placeholder: 'UC...' },
+              ),
+              input(
+                'API key',
+                '',
+                (v) => patch({ connect: { youtube: { apiKey: v } } }, 'Key saved'),
+                {
+                  secret: true,
+                  placeholder: s.settings.secretsSet.youtube ? 'Saved. Type to replace' : 'AIza...',
+                },
+              ),
+            ],
+          ),
+          service('twitch', 'Twitch followers', 'Needs a free Twitch app (client ID and secret).', [
+            input(
+              'Twitch username',
+              c.twitch.login,
+              (v) => patch({ connect: { twitch: { login: v } } }, 'Saved'),
+              { max: 25 },
+            ),
+            input(
+              'Client ID',
+              c.twitch.clientId,
+              (v) => patch({ connect: { twitch: { clientId: v } } }, 'Saved'),
+              { max: 64 },
+            ),
+            input(
+              'Client secret',
+              '',
+              (v) => patch({ connect: { twitch: { clientSecret: v } } }, 'Secret saved'),
+              {
+                secret: true,
+                placeholder: s.settings.secretsSet.twitch ? 'Saved. Type to replace' : '',
+              },
+            ),
+          ]),
+          h(
+            'div',
+            { class: 'panel stack', style: 'padding:18px' },
+            h('div', { style: 'font-weight:600' }, 'Buttons'),
+            h(
+              'div',
+              { class: 'small dim' },
+              'Up to two link buttons under your card. Other people can click them; Discord doesn’t show them to you on your own profile.',
+            ),
+            [0, 1].map((i) =>
+              h(
+                'div',
+                { class: 'rowg' },
+                h(
+                  'label',
+                  { class: 'field', style: 'flex:1;min-width:140px' },
+                  'Button ' + (i + 1) + ' text',
+                  h('input', {
+                    value: (btns[i] && btns[i].label) || '',
+                    maxlength: '32',
+                    placeholder: i ? 'My GitHub' : 'My site',
+                    onChange: (e) => setButton(i, 'label', e.target.value.trim()),
+                  }),
+                ),
+                h(
+                  'label',
+                  { class: 'field', style: 'flex:2;min-width:200px' },
+                  'Link',
+                  h('input', {
+                    value: (btns[i] && btns[i].url) || '',
+                    maxlength: '512',
+                    placeholder: 'https://',
+                    onChange: (e) => setButton(i, 'url', e.target.value.trim()),
+                  }),
+                ),
+              ),
+            ),
+          ),
+          h(
+            'div',
+            { class: 'panel stack', style: 'padding:18px' },
+            h('div', { style: 'font-weight:600' }, 'Card title'),
+            h(
+              'div',
+              { class: 'small dim' },
+              'The bold line on your card. {tool} becomes what you’re using, like Claude Code.',
+            ),
+            input(
+              'Title',
+              s.settings.title,
+              (v) => patch({ title: v.length >= 2 ? v : '{tool} · Clout' }, 'Saved'),
+              { max: 64, placeholder: '{tool} · Clout' },
+            ),
+          ),
+          h(
+            'div',
+            { class: 'panel stack', style: 'padding:18px' },
+            h('div', { style: 'font-weight:600' }, 'Your own Discord app'),
+            h(
+              'div',
+              { class: 'small dim' },
+              s.customApp
+                ? 'You’re using your own Discord app. Its picture and name show in places like your server’s member list. To change it, run: clout app <APPLICATION_ID>'
+                : 'You’re using the original project’s Discord app. Make your own to use your own picture and have it show your name in the member list.',
+            ),
+            PromptBox('discord'),
+          ),
+        );
+      }
+
+      /* ---------- First-run tutorial ---------- */
+      function Wizard() {
+        const s = ui.state,
+          step = ui.step;
+        const next = () => {
+          ui.step++;
+          render();
+        };
+        const dots = h(
+          'div',
+          { class: 'steps', 'aria-hidden': 'true' },
+          [0, 1, 2, 3, 4].map((i) => h('i', { class: i <= step ? 'on' : '' })),
+        );
+        let body;
+        if (step === 0)
+          body = [
+            h('h1', null, 'Hey, thanks for downloading me.'),
+            h(
+              'p',
+              { class: 'dim', style: 'font-size:16px;margin:0' },
+              'I’m Clout. I put what you’re building on your Discord profile: tokens, streaks, commits, the lot. Takes about a minute. Four quick steps and you’re live.',
+            ),
+            h(
+              'div',
+              null,
+              h('button', { class: 'btn primary', type: 'button', onClick: next }, 'Let’s go'),
+            ),
+          ];
+        else if (step === 1)
+          body = [
+            h('h1', null, 'First, open Discord.'),
+            h(
+              'p',
+              { class: 'dim', style: 'margin:0' },
+              'The desktop app, not the browser. I’ll wait.',
+            ),
+            h(
+              'div',
+              { class: 'panel check' },
+              h(
+                'span',
+                {
+                  class: 'tick',
+                  style: s.connected
+                    ? 'background:#15281d;color:#7ee0a1'
+                    : 'background:#2c2f37;color:#8b8f9a',
+                },
+                s.connected ? '✓' : '…',
+              ),
+              h(
+                'div',
+                null,
+                h(
+                  'div',
+                  { style: 'font-weight:600' },
+                  s.connected ? 'Found it. You’re connected.' : 'Looking for Discord…',
+                ),
+                h(
+                  'div',
+                  { class: 'small dim' },
+                  s.connected ? 'Nice.' : 'Open the Discord app and this ticks over by itself.',
+                ),
+              ),
+            ),
+            h(
+              'div',
+              { class: 'panel check' },
+              h('span', { class: 'tick', style: 'background:#2a1d0b;color:#f5cf8a' }, '!'),
+              h(
+                'div',
+                null,
+                h('div', { style: 'font-weight:600' }, 'One setting to check'),
+                h(
+                  'div',
+                  { class: 'small dim' },
+                  'Discord → Settings → Activity Privacy → turn on “Share your detected activities with others”. If that’s off, nobody sees anything, you included.',
+                ),
+              ),
+            ),
+            h(
+              'div',
+              null,
+              h('button', { class: 'btn primary', type: 'button', onClick: next }, 'Done, next'),
+            ),
+          ];
+        else if (step === 2)
+          body = [
+            h('h1', null, 'How do you want to sound?'),
+            h(
+              'p',
+              { class: 'dim', style: 'margin:0' },
+              'Pick one. You can change it any time, and the preview shows exactly what your friends will see.',
+            ),
+            StyleTab(),
+            h(
+              'div',
+              null,
+              h('button', { class: 'btn primary', type: 'button', onClick: next }, 'Next'),
+            ),
+          ];
+        else if (step === 3)
+          body = [
+            h('h1', null, 'What should it show off?'),
+            h(
+              'p',
+              { class: 'dim', style: 'margin:0' },
+              'Tokens, API value, streaks, commits and more. Put each one on the card, in the hover text, or nowhere. With slides on, the bottom line flips through them.',
+            ),
+            LinesTab(),
+            h(
+              'div',
+              null,
+              h('button', { class: 'btn primary', type: 'button', onClick: next }, 'Next'),
+            ),
+          ];
+        else
+          body = [
+            h('h1', null, 'That’s it. You’re live.'),
+            h(
+              'p',
+              { class: 'dim', style: 'margin:0' },
+              'Start a new Claude Code session and your card appears within a few seconds. Sessions that were already open won’t show until you restart them.',
+            ),
+            h(
+              'div',
+              { class: 'panel', style: 'padding:16px 18px' },
+              h('div', { style: 'font-weight:600;margin-bottom:6px' }, 'Worth knowing'),
+              h(
+                'ul',
+                {
+                  class: 'dim',
+                  style: 'margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px',
+                },
+                h('li', null, 'Type /clout in Claude to come back here.'),
+                h(
+                  'li',
+                  null,
+                  'Want follower counts or link buttons? Open the Connect tab. Each one has a prompt you can paste into your AI agent.',
+                ),
+                h(
+                  'li',
+                  null,
+                  'Hide it from one server, like work: right-click the server → Privacy Settings → turn off Activity Status.',
+                ),
+                h(
+                  'li',
+                  null,
+                  'Got your own style? Make one in the Create tab and share it on GitHub.',
+                ),
+              ),
+            ),
+            h(
+              'div',
+              { class: 'rowg' },
+              h(
+                'button',
+                {
+                  class: 'btn primary',
+                  type: 'button',
+                  onClick: () => patch({ onboarded: true }, 'All set'),
+                },
+                'Open my settings',
+              ),
+            ),
+          ];
+        return h(
+          'div',
+          { class: 'wizard' },
+          h(
+            'div',
+            { class: 'main' },
+            dots,
+            ...body,
+            step > 0
+              ? h(
+                  'div',
+                  null,
+                  h(
+                    'button',
+                    {
+                      class: 'btn ghost small',
+                      type: 'button',
+                      onClick: () => {
+                        ui.step--;
+                        render();
+                      },
+                    },
+                    'Back',
+                  ),
+                )
+              : null,
+          ),
+          h('div', { class: 'left', id: 'preview' }, Preview()),
+        );
+      }
+
+      function Main() {
+        const tabs = [
+          ['style', 'Style'],
+          ['lines', 'Lines'],
+          ['connect', 'Connect'],
+          ['create', 'Create'],
+          ['share', 'Share'],
+          ['privacy', 'Privacy'],
+        ];
+        const panel = {
+          style: StyleTab,
+          lines: LinesTab,
+          connect: ConnectTab,
+          create: CreateTab,
+          share: ShareTab,
+          privacy: PrivacyTab,
+        }[ui.tab]();
+        return h(
+          'div',
+          null,
+          Header(),
+          h(
+            'div',
+            { class: 'wrap' },
+            h(
+              'section',
+              { class: 'left', id: 'preview', 'aria-label': 'Live preview' },
+              Preview(ui.tab === 'create' ? ui.draft.lines.find((x) => x.trim()) : null),
+            ),
+            h(
+              'section',
+              { class: 'right', 'aria-label': 'Settings' },
+              h(
+                'nav',
+                { class: 'tabs', 'aria-label': 'Settings tabs' },
+                tabs.map(([id, l]) =>
+                  h(
+                    'button',
+                    {
+                      class: 'tab',
+                      type: 'button',
+                      'aria-pressed': String(ui.tab === id),
+                      onClick: () => {
+                        ui.tab = id;
+                        render();
+                      },
+                    },
+                    l,
+                  ),
+                ),
+              ),
+              panel,
+            ),
+          ),
+        );
+      }
+
+      function renderPreviewOnly(top) {
+        const el = document.getElementById('preview');
+        if (el) el.replaceChildren(Preview(top));
+      }
+
+      function render() {
+        const app = document.getElementById('app');
+        const typing =
+          document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+        if (typing)
+          return; /* don't wipe a field the user is typing in; live refresh resumes after */
+        if (ui.error && !ui.state) {
+          app.replaceChildren(
+            h(
+              'div',
+              { class: 'wizard' },
+              h(
+                'div',
+                { class: 'main' },
+                h('h1', null, 'Hmm.'),
+                h('p', { class: 'dim' }, ui.error),
+              ),
+            ),
+          );
+          return;
+        }
+        if (!ui.state) return;
+        app.replaceChildren(ui.state.settings.onboarded ? Main() : Wizard());
+      }
+
+      load();
+      setInterval(load, 5000);
+    </script>
+  </body>
+</html>
