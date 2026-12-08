@@ -53,6 +53,8 @@ export interface DiscordActivity {
   smallImageText?: string;
   startTimestamp: number;
   buttons?: DiscordButton[];
+  /** Clicking the card's lines or picture opens this. */
+  url?: string;
 }
 
 export interface AppConfig {

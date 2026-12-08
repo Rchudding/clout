@@ -239,6 +239,10 @@ describe('card', () => {
     expect(none.streak).toBeNull();
   });
 
+  it('links the card to the Clout site', () => {
+    expect(buildCard(input())!.url).toBe('https://clout-agx.pages.dev');
+  });
+
   it('adds up to two buttons to the card', () => {
     const settings = mergeSettings(classic(), {
       buttons: [{ label: 'My site', url: 'https://example.com' }],

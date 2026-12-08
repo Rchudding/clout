@@ -20,6 +20,8 @@ export const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000; // 6 hours
 export const PACKAGE_NAME = 'cloutcard';
 /** Where Clout is installed from, and where updates are checked. */
 export const REPO = 'Rchudding/clout';
+/** Where the card's text and picture link to. */
+export const SITE_URL = 'https://clout-agx.pages.dev';
 export const INSTALL_SPEC = `github:${REPO}`;
 export const LATEST_PACKAGE_URL = `https://raw.githubusercontent.com/${REPO}/main/package.json`;
 

@@ -74,6 +74,9 @@ export class DiscordClient {
         smallImageText: activity.smallImageText,
         startTimestamp: new Date(activity.startTimestamp),
         ...(activity.buttons?.length ? { buttons: activity.buttons } : {}),
+        ...(activity.url
+          ? { detailsUrl: activity.url, stateUrl: activity.url, largeImageUrl: activity.url }
+          : {}),
         type: 0, // Playing
       });
     } catch (err) {

@@ -1,7 +1,7 @@
 import type { Session, DiscordActivity } from '../shared/types.js';
 import type { Settings, StatId } from '../shared/settings.js';
 import { STAT_IDS, TOKEN_STATS } from '../shared/settings.js';
-import { LARGE_IMAGE_KEY, LARGE_IMAGE_TEXT } from '../shared/constants.js';
+import { LARGE_IMAGE_KEY, LARGE_IMAGE_TEXT, SITE_URL } from '../shared/constants.js';
 import { LARP_LINES, LARP_SLIDES, type Style, type ActivityKey } from '../styles/index.js';
 import type { UsageSnapshot } from './usage.js';
 import { getMostRecentSession, stablePick } from './resolver.js';
@@ -123,6 +123,7 @@ export function buildCard(input: CardInput): DiscordActivity | null {
     smallImageText: fit(recent.smallImageText || 'Working'),
     startTimestamp: startedAt,
     buttons: input.settings.buttons.length ? input.settings.buttons.slice(0, 2) : undefined,
+    url: SITE_URL,
   };
 }
 
